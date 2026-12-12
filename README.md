@@ -2,7 +2,7 @@
 <img src="https://raw.githubusercontent.com/rapidfuzz/RapidFuzz/main/docs/img/Logo.svg?sanitize=true#gh-light-mode-only" alt="RapidFuzz" width="400">
 <img src="https://raw.githubusercontent.com/rapidfuzz/RapidFuzz/main/docs/img/LogoDark.svg?sanitize=true#gh-dark-mode-only" alt="RapidFuzz" width="400">
 </h1>
-<h4 align="center">Rapid fuzzy string matching in Python and C++ using the Levenshtein Distance</h4>
+<h4 align="center">Fuzzy string matching and edit distances at C++ speed</h4>
 
 <p align="center">
   <a href="https://github.com/rapidfuzz/RapidFuzz/actions">
@@ -13,10 +13,6 @@
     <img src="https://img.shields.io/pypi/v/rapidfuzz"
          alt="PyPI package version">
   </a>
-  <a href="https://anaconda.org/conda-forge/rapidfuzz">
-    <img src="https://img.shields.io/conda/vn/conda-forge/rapidfuzz.svg"
-         alt="Conda Version">
-  </a>
   <a href="https://www.python.org">
     <img src="https://img.shields.io/pypi/pyversions/rapidfuzz"
          alt="Python versions">
@@ -25,13 +21,9 @@
     <img src="https://img.shields.io/badge/-documentation-blue"
          alt="Documentation">
   </a>
-  <a href="https://codecov.io/gh/rapidfuzz/RapidFuzz">
-    <img src="https://codecov.io/gh/rapidfuzz/RapidFuzz/branch/main/graph/badge.svg?token=1IJLT65K8B"
-         alt="Code Coverage">
-  </a>
-  <a href="https://github.com/rapidfuzz/RapidFuzz/blob/main/LICENSE">
-    <img src="https://img.shields.io/github/license/rapidfuzz/rapidfuzz"
-         alt="GitHub license">
+  <a href="https://github.com/sponsors/maxbachmann">
+    <img src="https://img.shields.io/badge/sponsor-%E2%99%A5-ea4aaa?logo=github-sponsors"
+         alt="Sponsor">
   </a>
 </p>
 
@@ -59,34 +51,17 @@ RapidFuzz is a fast string matching library for Python and C++, which is using t
 
 ## Installation
 
-There are several ways to install RapidFuzz, the recommended methods
-are to either use `pip`(the Python package manager) or
-`conda` (an open-source, cross-platform, package manager)
-
-### with pip
-
-RapidFuzz can be installed with `pip` the following way:
-
 ```bash
 pip install rapidfuzz
 ```
 
-There are pre-built binaries (wheels) of RapidFuzz for MacOS (10.9 and later), Linux x86_64 and Windows. Wheels for armv6l (Raspberry Pi Zero) and armv7l (Raspberry Pi) are available on [piwheels](https://www.piwheels.org/project/rapidfuzz/).
-
-> :heavy_multiplication_x: &nbsp;&nbsp;**failure "ImportError: DLL load failed"**
->
-> If you run into this error on Windows the reason is most likely, that the [Visual C++ 2019 redistributable](https://support.microsoft.com/en-us/help/2977003/the-latest-supported-visual-c-downloads) is not installed, which is required to find C++ Libraries (The C++ 2019 version includes the 2015, 2017 and 2019 version).
-
-### with conda
-
-RapidFuzz can be installed with `conda`:
+or with conda:
 
 ```bash
 conda install -c conda-forge rapidfuzz
 ```
 
-### from git
-RapidFuzz can be installed directly from the source distribution by cloning the repository. This requires a C++17 capable compiler.
+Python 3.11 or later is required. Pre-built wheels are available for the common platforms. Installing from source requires a C++17 capable compiler:
 
 ```bash
 git clone --recursive https://github.com/rapidfuzz/rapidfuzz.git
@@ -234,15 +209,11 @@ The following graph shows how many elements are processed per second with each o
 
 <img src="https://raw.githubusercontent.com/rapidfuzz/RapidFuzz/main/docs/img/cdist.svg?sanitize=true" alt="Benchmark cdist">
 
-
 ## Support the project
 
-If you are using RapidFuzz for your work and feel like giving a bit of your own benefit back to support the project, consider sending us money through GitHub Sponsors or PayPal that we can use to buy us free time for the maintenance of this great library, to fix bugs in the software, review and integrate code contributions, to improve its features and documentation, or to just take a deep breath and have a cup of tea every once in a while. Thank you for your support.
+RapidFuzz is maintained in spare time. If it saves you time or runs in your production systems, sponsoring helps pay for bug fixes, reviews, releases and new features.
 
-Support the project through [GitHub Sponsors]() or via [PayPal](https://www.paypal.com/donate/?hosted_button_id=VGWQBBD5CTWJU):
+- [GitHub Sponsors](https://github.com/sponsors/maxbachmann) (monthly or one-time)
+- [PayPal](https://www.paypal.com/donate/?hosted_button_id=VGWQBBD5CTWJU)
 
-[![](https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif)](https://www.paypal.com/donate/?hosted_button_id=VGWQBBD5CTWJU).
-
-## License
-RapidFuzz is licensed under the MIT license since I believe that everyone should be able to use it without being forced to adopt the GPL license. That's why the library is based on an older version of fuzzywuzzy that was MIT licensed as well.
-This old version of fuzzywuzzy can be found [here](https://github.com/seatgeek/fuzzywuzzy/tree/4bf28161f7005f3aa9d4d931455ac55126918df7).
+Companies that depend on RapidFuzz are especially welcome to sponsor.
