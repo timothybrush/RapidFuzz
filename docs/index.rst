@@ -1,4 +1,4 @@
-|header-image|
+|header-image| |header-image-dark|
 =================
 
 RapidFuzz performs fuzzy string matching between two or more sequences using various string metrics.
@@ -45,3 +45,8 @@ Distributed under a :ref:`MIT License <my-license-label>`, RapidFuzz is develope
    GitHub Repository <https://github.com/rapidfuzz/RapidFuzz>
 
 .. |header-image| image:: img/Logo.svg
+   :class: only-light
+   :alt: RapidFuzz
+.. |header-image-dark| image:: img/LogoDark.svg
+   :class: only-dark
+   :alt: RapidFuzz

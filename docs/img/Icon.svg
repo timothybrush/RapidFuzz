@@ -2,6 +2,7 @@
 <title>RapidFuzz</title>
 <g id="mark" inkscape:groupmode="layer" inkscape:label="Mark">
   <rect id="tile" inkscape:label="Tile" x="0" y="0" width="64" height="64" rx="14" fill="#0B1B3F"/>
+  <rect id="tile-edge" inkscape:label="Tile edge (shows on dark backgrounds)" x="0.5" y="0.5" width="63" height="63" rx="13.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1"/>
   <g id="grid" inkscape:label="Grid" fill="#FFFFFF" fill-opacity="0.3">
     <circle cx="12" cy="12" r="1.75"/>
     <circle cx="22" cy="12" r="1.75"/>
