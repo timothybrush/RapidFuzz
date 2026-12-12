@@ -28,26 +28,22 @@
 </p>
 
 <p align="center">
-  <a href="#description">Description</a> •
+  <a href="#why-rapidfuzz">Why RapidFuzz</a> •
   <a href="#installation">Installation</a> •
-  <a href="#usage">Usage</a> •
-  <a href="#license">License</a>
+  <a href="#benchmark">Benchmark</a> •
+  <a href="https://rapidfuzz.github.io/RapidFuzz">Documentation</a>
 </p>
 
 ---
 
-## Description
-RapidFuzz is a fast string matching library for Python and C++, which is using the string similarity calculations from [FuzzyWuzzy](https://github.com/seatgeek/fuzzywuzzy). However there are a couple of aspects that set RapidFuzz apart from FuzzyWuzzy:
-1) It is MIT licensed so it can be used with whichever license you might want to choose for your project.
-2) It provides many string_metrics like hamming or jaro_winkler, which are not included in FuzzyWuzzy
-3) It is mostly written in C++ and on top of this comes with a lot of Algorithmic improvements to make string matching even faster, while still providing the same results. For detailed benchmarks check the [documentation](https://rapidfuzz.github.io/RapidFuzz)
-4) Fixes multiple bugs in the `partial_ratio` implementation
-5) It can be largely used as a drop in replacement for `fuzzywuzzy`. However there are a couple API differences described [here](https://github.com/rapidfuzz/RapidFuzz/blob/main/api_differences.md)
+## Why RapidFuzz
 
-## Requirements
+RapidFuzz is a Python library for comparing strings and finding the closest matches in large collections of choices.
 
-- Python 3.11 or later
-- On Windows the [Visual C++ 2019 redistributable](https://support.microsoft.com/en-us/help/2977003/the-latest-supported-visual-c-downloads) is required
+- **Many metrics:** Levenshtein, Damerau-Levenshtein, OSA, Indel, LCSseq, Hamming, Jaro and Jaro-Winkler in `rapidfuzz.distance`, plus fuzzy ratios such as `ratio`, `partial_ratio` and `token_set_ratio` in `rapidfuzz.fuzz`.
+- **Edit operations:** besides scores, edit operations (editops / opcodes) can be extracted to see exactly how two strings differ.
+- **Built for batches:** `rapidfuzz.process` (`extract`, `extractOne`, `cdist`, ...) compares one string, or many, against whole lists of choices, with optional multithreading.
+- **Fast:** the core is written in C++ and uses algorithmic optimizations and SIMD to make string matching as fast as possible.
 
 ## Installation
 
