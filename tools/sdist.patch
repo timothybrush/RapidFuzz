@@ -1,13 +1,14 @@
 diff --git a/pyproject.toml b/pyproject.toml
-index 517f32d..1e855ed 100644
+index 052d955..332d1ca 100644
 --- a/pyproject.toml
 +++ b/pyproject.toml
-@@ -1,7 +1,6 @@
+@@ -1,8 +1,7 @@
  [build-system]
  requires = [
--    "scikit-build-core>=0.11",
+     "scikit-build-core>=0.11",
+-    "hatch-fancy-pypi-readme",
 -    "Cython >=3.1.6, <3.4.0"
-+    "scikit-build-core>=0.11"
++    "hatch-fancy-pypi-readme"
  ]
  build-backend = "scikit_build_core.build"
 
