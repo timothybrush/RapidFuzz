@@ -44,4 +44,4 @@ Distributed under a :ref:`MIT License <my-license-label>`, RapidFuzz is develope
    References
    GitHub Repository <https://github.com/rapidfuzz/RapidFuzz>
 
-.. |header-image| image:: img/RapidFuzz.svg
+.. |header-image| image:: img/Logo.svg
