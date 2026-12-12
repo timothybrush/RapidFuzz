@@ -65,113 +65,52 @@ cd rapidfuzz
 pip install .
 ```
 
-## Usage
-Some simple functions are shown below. A complete documentation of all functions can be found [here](https://rapidfuzz.github.io/RapidFuzz/Usage/index.html).<br>
-Note that from RapidFuzz 3.0.0, strings are not preprocessed(removing all non alphanumeric characters, trimming whitespaces, converting all characters to lower case) by default. Which means that when comparing two strings that have the same characters but different cases("this is a word", "THIS IS A WORD") their similarity score value might be different, so when comparing such strings you might see a difference in score value compared to previous versions. Some examples of string matching with preprocessing can be found [here](#weighted-ratio).
+## Quickstart
 
-### Scorers
-Scorers in RapidFuzz can be found in the modules `fuzz` and `distance`.
+### Find the best matches in a list
 
-#### Simple Ratio
-```console
-> from rapidfuzz import fuzz
-> fuzz.ratio("this is a test", "this is a test!")
-96.55172413793103
-```
-
-#### Partial Ratio
-```console
-> from rapidfuzz import fuzz
-> fuzz.partial_ratio("this is a test", "this is a test!")
-100.0
-```
-
-#### Token Sort Ratio
-```console
-> from rapidfuzz import fuzz
-> fuzz.ratio("fuzzy wuzzy was a bear", "wuzzy fuzzy was a bear")
-90.9090909090909
-> fuzz.token_sort_ratio("fuzzy wuzzy was a bear", "wuzzy fuzzy was a bear")
-100.0
-```
-
-#### Token Set Ratio
-```console
-> from rapidfuzz import fuzz
-> fuzz.token_sort_ratio("fuzzy was a bear", "fuzzy fuzzy was a bear")
-84.21052631578947
-> fuzz.token_set_ratio("fuzzy was a bear", "fuzzy fuzzy was a bear")
-100.0
-# Returns 100.0 if one string is a subset of the other, regardless of extra content in the longer string
-> fuzz.token_set_ratio("fuzzy was a bear but not a dog", "fuzzy was a bear")
-100.0
-# Score is reduced only when there is explicit disagreement in the two strings
-> fuzz.token_set_ratio("fuzzy was a bear but not a dog", "fuzzy was a bear but not a cat")
-92.3076923076923
-```
-
-#### Weighted Ratio
-```console
-> from rapidfuzz import fuzz
-> fuzz.WRatio("this is a test", "this is a new test!!!")
-85.5
-
-> from rapidfuzz import fuzz, utils
-> # Removing non alpha numeric characters("!") from the string
-> fuzz.WRatio("this is a test", "this is a new test!!!", processor=utils.default_process) # here "this is a new test!!!" is converted to "this is a new test"
-95.0
-> fuzz.WRatio("this is a test", "this is a new test")
-95.0
-
-> # Converting string to lower case
-> fuzz.WRatio("this is a word", "THIS IS A WORD")
-21.42857142857143
-> fuzz.WRatio("this is a word", "THIS IS A WORD", processor=utils.default_process) # here "THIS IS A WORD" is converted to "this is a word"
-100.0
-```
-
-#### Quick Ratio
-```console
-> from rapidfuzz import fuzz
-> fuzz.QRatio("this is a test", "this is a new test!!!")
-80.0
-
-> from rapidfuzz import fuzz, utils
-> # Removing non alpha numeric characters("!") from the string
-> fuzz.QRatio("this is a test", "this is a new test!!!", processor=utils.default_process)
-87.5
-> fuzz.QRatio("this is a test", "this is a new test")
-87.5
-
-> # Converting string to lower case
-> fuzz.QRatio("this is a word", "THIS IS A WORD")
-21.42857142857143
-> fuzz.QRatio("this is a word", "THIS IS A WORD", processor=utils.default_process)
-100.0
-```
-
-### Process
-The process module makes it compare strings to lists of strings. This is generally more
-performant than using the scorers directly from Python.
-Here are some examples on the usage of processors in RapidFuzz:
-
-```console
-> from rapidfuzz import process, fuzz
-> choices = ["Atlanta Falcons", "New York Jets", "New York Giants", "Dallas Cowboys"]
-> process.extract("new york jets", choices, scorer=fuzz.WRatio, limit=2)
-[('New York Jets', 76.92307692307692, 1), ('New York Giants', 64.28571428571428, 2)]
-> process.extractOne("cowboys", choices, scorer=fuzz.WRatio)
-('Dallas Cowboys', 83.07692307692308, 3)
-
-> # With preprocessing
-> from rapidfuzz import process, fuzz, utils
-> process.extract("new york jets", choices, scorer=fuzz.WRatio, limit=2, processor=utils.default_process)
-[('New York Jets', 100.0, 1), ('New York Giants', 78.57142857142857, 2)]
-> process.extractOne("cowboys", choices, scorer=fuzz.WRatio, processor=utils.default_process)
+```python
+>>> from rapidfuzz import process, fuzz, utils
+>>> choices = ["Atlanta Falcons", "New York Jets", "New York Giants", "Dallas Cowboys"]
+>>> process.extractOne("cowboys", choices, scorer=fuzz.WRatio, processor=utils.default_process)
 ('Dallas Cowboys', 90.0, 3)
+>>> process.extract("new york jets", choices, scorer=fuzz.WRatio, limit=2, processor=utils.default_process)
+[('New York Jets', 100.0, 1), ('New York Giants', 78.57142857142857, 2)]
 ```
 
-The full documentation of processors can be found [here](https://rapidfuzz.github.io/RapidFuzz/Usage/process.html)
+Each result is a tuple of `(choice, score, index)`.
+
+### Compare two strings
+
+```python
+>>> from rapidfuzz import fuzz
+>>> from rapidfuzz.distance import Levenshtein
+>>> fuzz.ratio("this is a test", "this is a test!")
+96.55172413793103
+>>> Levenshtein.distance("kitten", "sitting")
+3
+```
+
+### Preprocessing
+
+Strings are compared as they are. Differences in case or punctuation change the score. Pass `processor=utils.default_process` to lower-case strings and strip non-alphanumeric characters before comparing. Use `utils.default_process_with_marks` instead for scripts where Unicode marks (e.g. vowel signs) are part of the word and must be kept:
+
+```python
+>>> fuzz.WRatio("this is a word", "THIS IS A WORD")
+21.42857142857143
+>>> fuzz.WRatio("this is a word", "THIS IS A WORD", processor=utils.default_process)
+100.0
+```
+
+### Where to go next
+
+| Module | Contents |
+| --- | --- |
+| [`rapidfuzz.fuzz`](https://rapidfuzz.github.io/RapidFuzz/Usage/fuzz.html) | Fuzzy ratios (`ratio`, `partial_ratio`, `token_sort_ratio`, `WRatio`, ...) |
+| [`rapidfuzz.distance`](https://rapidfuzz.github.io/RapidFuzz/Usage/distance/index.html) | Edit distances, similarities and edit operations |
+| [`rapidfuzz.process`](https://rapidfuzz.github.io/RapidFuzz/Usage/process.html) | Matching against lists of choices, `cdist` and `cpdist` |
+| [`rapidfuzz.utils`](https://rapidfuzz.github.io/RapidFuzz/Usage/utils.html) | String preprocessing |
+
 
 ## Benchmark
 
